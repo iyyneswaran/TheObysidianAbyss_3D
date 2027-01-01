@@ -1,0 +1,46 @@
+{
+  "name": "obsidian-abyss-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts --dev",
+    "start": "tsx server.ts",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "test": "tsx --test tests/game.test.ts tests/descent.test.ts tests/vault.test.ts tests/depths.test.ts tests/legacy.test.ts tests/guild.test.ts tests/living.test.ts tests/kingdom.test.ts tests/motion.test.ts tests/masonry.test.ts",
+    "test:sanctuary": "tsx tests/sanctuary.ts",
+    "test:party": "tsx tests/party.ts",
+    "test:kingdom": "tsx tests/kingdom-party.ts",
+    "pack:lethara": "node tools/pack-lethara.mjs",
+    "pack:kingdom": "node tools/pack-kingdom.mjs",
+    "test:browser": "tsx tests/browser.ts",
+    "test:portraits": "tsx tests/portraits.ts",
+    "test:scenes": "tsx tests/scenes.ts",
+    "profile": "tsx tests/profile.ts"
+  },
+  "dependencies": {
+    "@colyseus/core": "0.17.56",
+    "@colyseus/sdk": "0.17.43",
+    "@colyseus/ws-transport": "0.17.13",
+    "@fontsource/cinzel": "^5.2.0",
+    "@fontsource/cormorant-garamond": "^5.2.0",
+    "three": "0.180.0",
+    "express": "5.1.0",
+    "fastnoise-lite": "1.1.1",
+    "jolt-physics": "1.1.2",
+    "recast-navigation": "0.44.0",
+    "meshoptimizer": "^1.0.0",
+    "tsx": "^4.20.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "@types/three": "0.180.0",
+    "prettier": "^3.5.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "playwright": "1.65.1"
+  }
+}

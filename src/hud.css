@@ -1,0 +1,376 @@
+#world canvas,
+#hud,
+#film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#world canvas {
+  outline: none;
+}
+#hud {
+  pointer-events: none;
+  text-shadow:
+    0 2px 4px #000,
+    0 1px 3px #000,
+    1px 0 2px #000;
+  font-size: clamp(12px, 0.99vw, 18px);
+  box-shadow:
+    inset 0 -8vh 12vh #04050a88,
+    inset 0 6vh 10vh #0006;
+}
+#chambers {
+  margin-top: 1.7vh;
+}
+#chambers .levels {
+  margin: 0.55em 0 0.21em;
+}
+#chambers button {
+  padding: 0.69em 0.35em;
+}
+#runes {
+  color: #efd6a9;
+  letter-spacing: 0.08em;
+  font-size: 0.93em;
+}
+#atlas {
+  position: absolute;
+  bottom: 14%;
+  right: 2.3%;
+  color: #e7c791;
+  width: min(26vh, clamp(146px, 13.2vw, 230px));
+  filter: drop-shadow(0 2px 6px #040510);
+}
+#atlas .cartouche {
+  text-align: center;
+  padding: 0.47em 0.6em;
+  background: radial-gradient(ellipse, #0c1726dc, #080b13a6 58%, #07080c00 74%);
+}
+#atlas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 116/120;
+  stroke: none;
+  stroke-width: 0;
+  overflow: visible;
+}
+#atlas.open {
+  z-index: 12;
+}
+#atlas.open .cartouche > div {
+  letter-spacing: 0.12em;
+}
+#atlas .key {
+  font-weight: 700;
+  letter-spacing: 0.023em;
+}
+#atlas .cartouche {
+  font-size: 0.94em;
+}
+#atlas .key,
+#atlas .cartouche > small:first-child {
+  display: none;
+}
+#atlas:not(.open) svg {
+  filter: drop-shadow(0 0 2px black);
+}
+#atlas:not(.open) .cartouche > div {
+  letter-spacing: 0.13em;
+}
+#atlas.open {
+  width: min(65vh, 56vw);
+  left: 50%;
+  top: 48%;
+  bottom: auto;
+  right: auto;
+  transform: translate(-50%, -50%);
+}
+#atlas.open .cartouche {
+  background: radial-gradient(ellipse, #182038f7, #06090ff7);
+  padding: 1.35em;
+  border: 1px solid #cdab72;
+  outline: 1px solid #997748;
+  outline-offset: -6px;
+}
+#atlas.open .key,
+#atlas.open .cartouche > small:first-child {
+  display: block;
+}
+#atlas.open small:first-child {
+  font-size: 1.22em;
+  margin-bottom: 0.45em;
+}
+#atlas #relics {
+  font-size: 0.77em;
+  padding-bottom: 0.32em;
+}
+#atlas #relics:empty {
+  display: none;
+}
+#atlas:not(.open) .cartouche > div {
+  font-size: 0.86em;
+}
+#hud button {
+  pointer-events: auto;
+  font-size: 1em;
+  text-shadow: inherit;
+}
+.hit #hud {
+  box-shadow: inset 0 0 7vw #a00a;
+}
+#hud b {
+  display: block;
+  height: 8px;
+  background: #160a0e;
+  border: 1px solid #b49664;
+  box-shadow: 0 2px 6px #000a;
+}
+#hud u {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#de8247, #90251a 55%, #560810);
+  transition: width 0.13s;
+}
+#party,
+#bars,
+#goal,
+#tools,
+#sight,
+#skills,
+#boss,
+#toast,
+[data-foe],
+[data-seal] {
+  position: absolute;
+}
+#party,
+#bars {
+  left: 2.5%;
+  width: 18%;
+}
+#party {
+  top: 4%;
+  width: 15.5%;
+}
+#party > div {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1em;
+  gap: 0.9em;
+}
+#party section {
+  flex: 1;
+  min-width: 0;
+}
+#party span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.86em;
+}
+#party b {
+  margin-top: 4px;
+  height: 6px;
+}
+#party i {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  transform: rotate(45deg);
+  border: 1px solid #b59060;
+  background: #0b0d14ee;
+}
+#party svg {
+  transform: rotate(-45deg);
+  color: inherit;
+}
+#goal,
+#tools {
+  right: 2.6%;
+  text-align: right;
+  display: grid;
+  justify-items: end;
+  gap: 0.35em;
+}
+#goal {
+  top: 4%;
+}
+#tools {
+  bottom: 5%;
+  gap: 0.8em;
+}
+#goal small,
+#boss small {
+  font-size: 1.14em;
+  letter-spacing: 0.09em;
+}
+#invite {
+  margin-top: 0.5em;
+}
+#bars {
+  bottom: 4%;
+  font-size: 0.86em;
+}
+#bars b {
+  margin: 0.22em 0 0.52em;
+  height: 10px;
+}
+#bars output {
+  float: right;
+}
+#bars div:nth-child(2) u {
+  background: linear-gradient(#7aafcf, #315885, #152a42);
+}
+#bars div:nth-child(3) u {
+  background: linear-gradient(#bebc7a, #64723c, #303915);
+}
+#sight {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid #fff7dc;
+  box-shadow:
+    0 0 4px black,
+    inset 0 0 3px black;
+}
+#sight:after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: white;
+}
+#skills,
+#boss,
+#toast {
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+#skills {
+  bottom: 5.3%;
+  display: flex;
+  gap: 0.9em;
+}
+#skills div {
+  position: relative;
+  background: radial-gradient(
+    color-mix(in srgb, var(--tone), #141018 76%),
+    #070711 82%
+  );
+  border: 1px solid var(--gold);
+  outline: 1px solid #453324;
+  box-shadow: 0 3px 12px #000;
+  width: clamp(40px, 3.95vw, 80px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+#skills svg {
+  color: var(--tone);
+  width: 63%;
+  height: 63%;
+  filter: drop-shadow(0 0 4px var(--tone));
+}
+kbd {
+  position: absolute;
+  bottom: -0.84em;
+  background: #0e0d0d;
+  border: 1px solid #ad8e5d;
+  padding: 0.06em 0.5em;
+  font: 600 1em var(--type);
+}
+#skills output:not(:empty) {
+  position: absolute;
+  inset: 0;
+  background: #050509d9;
+  display: grid;
+  place-items: center;
+  font-size: 1.6em;
+}
+#boss {
+  top: 5%;
+  width: 35%;
+}
+#boss b {
+  margin-top: 0.3em;
+  height: 11px;
+}
+#toast {
+  bottom: 15%;
+  width: max-content;
+  max-width: 80%;
+  padding: 0.6em 3em;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #090806aa 18%,
+    #090806aa 82%,
+    transparent
+  );
+  font-size: 1.01em;
+  letter-spacing: 0.04em;
+}
+#toast:empty {
+  display: none;
+}
+#hud [data-foe] {
+  transform: translateX(-50%);
+  width: 4.3%;
+  height: 5px;
+}
+[data-seal] {
+  transform: translateX(-50%);
+  color: #ffcf79;
+  text-align: center;
+  letter-spacing: 0.06em;
+  font-size: 0.9em;
+}
+[data-seal="1"] {
+  color: #95ddff;
+}
+[data-seal]:after {
+  content: "";
+  display: block;
+  width: 0.66em;
+  height: 0.66em;
+  margin: 0.54em auto;
+  border: 2px solid currentColor;
+  transform: rotate(45deg);
+  background: #0f1018;
+  box-shadow: 0 0 0.6em currentColor;
+}
+#film {
+  border-block: 11vh solid black;
+  text-align: center;
+  padding-top: 61vh;
+  letter-spacing: 0.19em;
+  font-size: 3vw;
+  text-shadow: 0 2px 10px black;
+}
+.invite {
+  text-align: center;
+  font-size: 32px;
+  letter-spacing: 0.24em;
+  user-select: text;
+  margin-top: 0.22em;
+}
+#roster {
+  font: 16px Georgia;
+  color: var(--gold);
+  margin: 18px 0;
+}
+.branch button {
+  flex-direction: column;
+  text-transform: none;
+  gap: 0.42em;
+}
+.branch span {
+  font: normal 16px Georgia;
+  letter-spacing: 0;
+}

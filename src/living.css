@@ -1,0 +1,115 @@
+#chambers .levels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+#chambers #living {
+  color: #f4ceff;
+  border-color: #aa79c2;
+  background: linear-gradient(110deg, #211638bd, #51306b94, #20192eb0);
+}
+#chambers #living[aria-pressed="true"] {
+  color: #fff4d3;
+  border-color: #ffc76a;
+  box-shadow: inset 0 0 17px #edaa4e55;
+}
+#riftmap {
+  position: absolute;
+  right: 2.3%;
+  bottom: 17%;
+  width: min(30vh, 17vw);
+  padding: 0.55em;
+  text-align: center;
+  font-size: clamp(10px, 0.85vw, 16px);
+  color: #efe4d8;
+  background: radial-gradient(
+    ellipse,
+    #0e0c22ee 32%,
+    #0c091acc 62%,
+    #09071833 83%,
+    transparent
+  );
+}
+#riftmap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: Georgia, serif;
+}
+#riftmap b,
+#riftmap footer {
+  all: unset;
+  color: #ffce86;
+}
+#riftmap footer {
+  display: block;
+}
+#riftmap svg text {
+  stroke: none;
+  text-shadow: none;
+  font-weight: 500;
+}
+#riftmap svg path {
+  stroke-linecap: butt;
+}
+#riftmap.open section {
+  font:
+    0.9em/1.55 Georgia,
+    serif;
+}
+#riftmap.open section b {
+  color: white;
+}
+#riftmap header,
+#riftmap section {
+  display: none;
+}
+#riftmap footer {
+  padding-top: 0.3em;
+  letter-spacing: 0.14em;
+}
+#riftmap.open {
+  font-size: clamp(12px, 1.9vh, 20px);
+  width: min(65vh, 78vw);
+  left: 50%;
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+  z-index: 20;
+  padding: 1em 1.6em;
+  line-height: 1.65;
+  border: 1px solid #c09761;
+  outline: 1px solid #997a51;
+  outline-offset: -6px;
+  box-shadow: 0 15px 65px #030211d9;
+  background: radial-gradient(ellipse at 50% 0, #332944fa, #0d0c1bf7 68%);
+}
+#riftmap.open header,
+#riftmap.open section {
+  display: block;
+}
+#riftmap.open header {
+  font:
+    1.47em Cinzel,
+    serif;
+  color: #ffdc9c;
+}
+#riftmap header small {
+  display: block;
+  font:
+    0.54em Georgia,
+    serif;
+  letter-spacing: 0.16em;
+  color: #c0b5d8;
+}
+#riftmap em {
+  color: #ffb758;
+}
+#riftmap.open svg {
+  margin: 0.7em auto;
+  max-height: 47vh;
+}
+@media (max-width: 820px) {
+  #riftmap:not(.open) div {
+    display: none;
+  }
+}

@@ -1,0 +1,627 @@
+.ledger .worktop button.plain {
+  width: auto;
+  margin: 0;
+  color: #ffda91;
+  padding: 6px 4px;
+}
+.ledger .bond-intro {
+  margin: 1em 0;
+}
+.bonds {
+  display: grid;
+  gap: 0.55em;
+}
+.bonds article {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 1.1em;
+  align-items: center;
+  padding: 10px 15px;
+  border: 1px solid #e7bf7d40;
+  background: linear-gradient(90deg, #211827, #0d0c16);
+}
+.bonds .learned-design {
+  border-color: #ffda8aab;
+  background: linear-gradient(90deg, #51271377, #0d0c16);
+}
+.bonds .crest {
+  width: 68px;
+  height: 68px;
+  padding: 6px;
+  border: 1px solid #ba9256;
+  background: radial-gradient(#62412f99, #0d0c14);
+}
+.ledger .bonds h3 {
+  font-size: 18px;
+  margin: 0.16em 0;
+  color: #ffd687;
+}
+.ledger .bonds p,
+.ledger .set-summary p {
+  margin: 0;
+  font-size: 15px;
+}
+.bonds article span,
+.set-summary {
+  display: flex;
+  gap: 0.7em;
+  align-items: center;
+  font-size: 13px;
+}
+.set-summary {
+  margin: 1.2em 0;
+  gap: 1.6em;
+}
+.bonds .learned-design span {
+  color: #8eeed2;
+}
+.forge-result {
+  color: #ffcf82;
+  font-size: 14px;
+  margin: 1.1em 0;
+  line-height: 1.65;
+}
+.forge-result svg {
+  vertical-align: middle;
+}
+@media (max-height: 760px) {
+  .bonds article {
+    grid-template-columns: 56px 1fr auto;
+    padding: 7px 10px;
+  }
+  .bonds .crest {
+    height: 54px;
+    width: 54px;
+  }
+}
+/* Shared portrait sheet. Only the visible panel is painted. */
+.ledger .worktop,
+.ledger .pouch,
+.ledger .pouch span,
+.ledger .meet,
+.meet strong,
+.ingredients div,
+.taskfoot strong,
+.blueprint > strong {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+.ledger .worktop {
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #efc18463;
+  color: #edcf98;
+}
+.worktop h2 {
+  color: #fff2dd;
+}
+.worktop > span {
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+.ledger .pouch {
+  gap: 18px;
+  color: #fff0d7;
+  font-size: 15px;
+}
+.ledger > .pouch {
+  margin-top: 15px;
+}
+.pouch em,
+.ingredients div {
+  font: 15px Georgia;
+  color: #e3d8cc;
+}
+.ledger .pouch svg,
+.ingredients svg {
+  color: var(--mineral);
+  filter: drop-shadow(
+    0 0 5px color-mix(in srgb, var(--mineral) 44%, transparent)
+  );
+}
+.ledger button.meet:not(.tile) {
+  --clip: none;
+  margin: 14px 0 0;
+  gap: 0.95em;
+  justify-content: flex-start;
+  text-align: left;
+  background: linear-gradient(
+    90deg,
+    #15121c 7%,
+    color-mix(in srgb, var(--glint) 10%, #11111d),
+    #0c0b14
+  );
+  border: 1px solid color-mix(in srgb, var(--glint) 38%, #11111d);
+  padding: 0 16px 0 0;
+  color: var(--glint);
+}
+.ledger .meet:before,
+.ledger .meet:after,
+.ledger .entry:after,
+.ledger .entry:before {
+  display: none;
+}
+.meet strong {
+  margin-left: auto;
+  white-space: nowrap;
+  color: #ffe09f;
+}
+.meet i,
+.painting {
+  background-image: url(/keepers.webp);
+  background-position: calc(var(--face) * 50%) 25%;
+  background-size: 300% auto;
+}
+.meet i {
+  width: 76px;
+  height: 53px;
+  flex-shrink: 0;
+  mask-image: linear-gradient(90deg, #000 69%, transparent);
+}
+.guildgrid,
+.forgegrid {
+  display: grid;
+  grid-template-columns: 0.97fr 1.05fr 1.42fr;
+  gap: clamp(14px, 1.7vw, 25px);
+  margin: 22px 0;
+  align-items: stretch;
+}
+.ledger button:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+.ledger .guildgrid nav {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  grid-template-rows: repeat(6, 1fr);
+}
+.ledger button.entry:not(.tile) {
+  --clip: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0;
+  border-left: 2px solid #85715956;
+  text-align: left;
+  color: #f6e2c6;
+  font-size: clamp(12px, 1vw, 14px);
+  letter-spacing: 0.025em;
+  text-transform: none;
+  background: #05061063;
+  padding: 10px 12px;
+  min-height: 59px;
+}
+.ledger button.entry[aria-pressed="true"] {
+  color: #fff0d7;
+  border-color: var(--glint);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--glint) 21%, #11111d),
+    #53435024
+  );
+  box-shadow: inset 0 0 0 1px #d7ae6333;
+}
+.entry em {
+  display: block;
+  font: 14px Georgia;
+  color: var(--glint);
+  margin-top: 5px;
+}
+.entry i {
+  font: 700 16px Georgia;
+  color: var(--glint);
+}
+.portrait {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #11111a;
+  outline: 1px solid #cab07b9c;
+  outline-offset: -6px;
+  border: 1px solid var(--glint);
+}
+.painting {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  min-height: 100%;
+  width: 100%;
+  aspect-ratio: 1/2;
+  left: 50%;
+  transform: translateX(-50%);
+  background-repeat: no-repeat;
+  background-position: calc(var(--face) * 50%) 0;
+  mask-image: linear-gradient(#000 45%, #0009 78%, transparent 95%);
+}
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  text-align: center;
+  padding: 3.6em 0 1.5em;
+  text-shadow: 0 2px 4px black;
+  background: linear-gradient(transparent, #0c0913cf 73%);
+}
+.ledger .caption h3 {
+  font-size: 30px;
+  letter-spacing: 0.11em;
+}
+.caption small,
+.task small {
+  color: var(--glint);
+}
+.task,
+.blueprint,
+.instructions,
+.patterns {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ledger .task h3,
+.ledger .blueprint h3 {
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.13;
+  margin: 0.32em 0;
+}
+.task blockquote {
+  font: italic clamp(16px, 1.24vw, 19px)/1.42 Georgia;
+  color: #f4e9d9;
+  margin: 0.44em 0 0.15em;
+}
+.ledger ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.74em 0;
+  font: 16px/1.42 Georgia;
+}
+.ledger li {
+  display: flex;
+  align-items: center;
+  gap: 0.72em;
+  margin: 0.25em 0;
+}
+.ledger li i {
+  border: 1px solid #eac289ad;
+  width: 0.59em;
+  height: 0.59em;
+  margin: 0 4px;
+  transform: rotate(45deg);
+}
+.ledger li.done,
+.ledger .taskfoot strong {
+  color: #9df3d8;
+}
+.ledger li.done i {
+  border: none;
+  transform: none;
+  display: grid;
+  place-content: center;
+}
+.bounty {
+  border-top: 1px solid #d7b06252;
+  padding: 1em 0 0.4em;
+  color: #ead4b0;
+  font: 16px/1.42 Georgia;
+}
+.bounty div {
+  color: #ffdb91;
+  font-weight: bold;
+  margin: 0.2em 0;
+}
+.ledger .bounty small {
+  font: 600 12px var(--type);
+  color: #e2bb83;
+}
+.taskfoot,
+.instructions .bounty {
+  margin-top: auto;
+}
+.taskfoot > strong,
+.taskfoot > p {
+  padding-top: 0.5em;
+}
+.forgegrid {
+  grid-template-columns: 0.87fr 1.3fr 1.08fr;
+}
+.patterns > div {
+  display: grid;
+  grid-template-columns: repeat(2, min(43%, 11vh));
+  gap: 7px;
+  margin: 10px 0 17px;
+}
+.patterns .tile span {
+  display: grid;
+  place-items: center;
+  bottom: 4px;
+  right: 5px;
+  text-shadow: 0 1px 3px black;
+}
+.patterns .tile svg:not(.artefact) {
+  background: #090817bc;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  padding: 2px;
+}
+.ledger .patterns p,
+.instructions .bounty p {
+  margin: 0 0 0.48em;
+  font-size: 15px;
+  color: #d8cad0;
+}
+.blueprint {
+  padding: 20px 18px;
+  text-align: center;
+  align-items: stretch;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    color-mix(in srgb, var(--rarity) 22%, #131120),
+    #0b0a13 73%
+  );
+  border: 1px solid color-mix(in srgb, var(--rarity) 32%, #181422);
+  outline: 1px solid #dab4703b;
+  outline-offset: -6px;
+}
+.blueprint h3,
+.blueprint small,
+.blueprint > strong {
+  color: var(--rarity);
+}
+.blueprint > strong {
+  font-size: 13px;
+  text-align: center;
+  justify-content: center;
+  margin: 1em auto 0;
+}
+.orbit {
+  position: relative;
+  isolation: isolate;
+  width: min(70%, 21vh);
+  aspect-ratio: 1;
+  margin: 1.45em auto;
+  padding: 8%;
+  border: 1px solid var(--rarity);
+  border-radius: 50%;
+  box-shadow:
+    0 0 29px #fdd39523,
+    inset 0 0 44px #0b0a19;
+}
+.orbit:before,
+.orbit:after,
+.orbit i {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  border: 1px solid #ffddaa73;
+  border-radius: 50%;
+  z-index: -1;
+}
+.orbit:before {
+  inset: -3%;
+  border: 2px dashed #ffdfa872;
+  animation: sigil-turn 75s infinite linear;
+}
+.orbit i {
+  inset: 6%;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.crafted .artefact {
+  animation: quench 0.7s ease-out;
+}
+.orbit b {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 7px;
+  background: #fff8c5;
+  box-shadow: 0 0 6px #ff8022;
+  animation: strike 0.84s ease-out both;
+}
+@keyframes sigil-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes quench {
+  from {
+    transform: scale(0.6);
+    filter: brightness(4) drop-shadow(0 0 25px #ffbf63);
+  }
+}
+@keyframes strike {
+  from {
+    transform: rotate(var(--angle)) translateY(-35px);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(-141px);
+  }
+}
+.ingredients {
+  margin: 12px 0 0;
+  padding: 7px;
+  border-top: 1px solid #d7b06252;
+}
+.ingredients div {
+  margin: 4px 0;
+}
+.ingredients strong {
+  margin-left: auto;
+  color: #96e3c1;
+  font: 600 13px var(--type);
+}
+.ingredients .short strong {
+  color: #ff997a;
+}
+.ledger .instructions .meet:not(.tile) {
+  margin: 0 0 1.55em;
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 3px 0.6em;
+  font-size: 12px;
+}
+.instructions .meet i {
+  height: 92px;
+  grid-row: span 2;
+}
+.instructions .meet span {
+  align-self: end;
+}
+.instructions .meet strong {
+  margin: 0;
+  align-self: start;
+}
+.ledger .instructions p {
+  line-height: 1.45;
+  margin-top: 0.62em;
+}
+.ledger .bag {
+  grid-template-columns: repeat(5, 1fr);
+}
+.ledger .bookgrid {
+  padding: 17px 0 10px;
+}
+#reward {
+  max-width: 68%;
+  width: max-content;
+}
+#safemap [data-task]:not([data-task=""]):after,
+.hallmark[data-task]:not([data-task=""]):before {
+  content: attr(data-task);
+  font: bold 1.13em Georgia;
+  color: #ffeaaf;
+  border: 1px solid #ffdb91;
+  box-shadow: 0 0 13px #ff9a3a78;
+  background: #44230e;
+  border-radius: 50%;
+  display: inline-grid;
+  place-content: center;
+  width: 1.32em;
+  height: 1.32em;
+  margin-right: 0.62em;
+}
+#safemap [data-task]:after {
+  position: absolute;
+  left: 64%;
+  top: -10%;
+}
+#hud [data-task="✓"]:before,
+#safemap [data-task="✓"]:after {
+  background: #10504c;
+  color: #a4ffec;
+  border-color: #61ffe3;
+}
+#hud #quests {
+  color: #ffe0a5;
+}
+@media (max-height: 850px) and (min-width: 801px) {
+  #dialog.ledger {
+    padding: 17px 24px;
+    width: min(915px, 95vw);
+  }
+  .ledger .bookhead,
+  .ledger .worktop {
+    padding-bottom: 8px;
+  }
+  .ledger .bag {
+    grid-template-columns: repeat(6, 1fr);
+    margin-top: 8px;
+  }
+  .ledger .reveal {
+    width: min(10vw, 14vh);
+    margin: 0.8em auto;
+  }
+  .ledger .worn {
+    margin: 7px 0;
+  }
+  .ledger .worn .tile {
+    width: 42px;
+  }
+  .ledger footer {
+    padding-top: 8px;
+  }
+  .ledger .worktop h2,
+  .ledger .bookhead h2 {
+    font-size: 23px;
+  }
+  .ledger button.meet:not(.tile) {
+    margin-top: 7px;
+  }
+  .ledger .inspect {
+    padding: 10px;
+  }
+  .ledger .inspect p {
+    margin: 7px 0;
+  }
+  .ledger .bookgrid {
+    padding: 10px 0;
+    gap: 1.4vw;
+  }
+  .guildgrid,
+  .forgegrid {
+    margin: 12px 0;
+    gap: 17px;
+  }
+  .patterns > div {
+    grid-template-columns: repeat(2, min(78px, 10.8vh));
+  }
+  .ledger .patterns p {
+    font-size: 14px;
+  }
+  .ledger .task h3 {
+    font-size: 22px;
+  }
+  .ledger button:not(.tile) {
+    min-height: 37px;
+  }
+  .ledger .task blockquote {
+    font-size: 16px;
+  }
+  .ledger .task ul {
+    margin: 0.45em 0;
+  }
+  .ledger .bounty {
+    padding-top: 9px;
+  }
+  .ledger .archives details {
+    padding: 0.54em 0;
+  }
+}
+@media (max-width: 900px) {
+  .ledger .pouch em {
+    display: none;
+  }
+  .guildgrid,
+  .forgegrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .instructions,
+  .guildgrid .task {
+    grid-column: 1/-1;
+  }
+  .patterns > div {
+    grid-template-columns: repeat(2, 80px);
+  }
+  .ledger .worktop {
+    flex-wrap: wrap;
+  }
+  .ledger .meet:not(.tile) span {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ledger .orbit *,
+  .ledger .orbit:before {
+    animation: none;
+  }
+  .orbit b {
+    display: none;
+  }
+}

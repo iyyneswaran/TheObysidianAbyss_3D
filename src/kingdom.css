@@ -1,0 +1,150 @@
+#chambers #kingdom {
+  grid-column: 1/-1;
+  letter-spacing: 0.12em;
+  color: #a9f5e7;
+  background: linear-gradient(100deg, #09272a55, #104449a6, #09272a55);
+  border-color: #65978a;
+}
+#chambers #kingdom[aria-pressed="true"] {
+  box-shadow: inset 0 0 14px #d99e6159;
+  color: #ffdeb1;
+  border-color: #ffcf89;
+}
+#film.story {
+  padding: 0;
+  border-block: 9vh solid #050507;
+  pointer-events: none;
+  background: linear-gradient(
+    #01010a40,
+    transparent 26%,
+    transparent 58%,
+    #03071090 86%,
+    #020309e6
+  );
+  font-size: clamp(13px, 1vw, 22px);
+  letter-spacing: 0.12em;
+  color: #f6dfb5;
+}
+.story .line {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: -5.8vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.story small {
+  color: #b3b8c8;
+  font-size: 0.84em;
+}
+.story .subtitles {
+  position: absolute;
+  left: 0;
+  bottom: 2.6vh;
+  width: 100%;
+  padding: 0 7%;
+  animation: unveil 0.61s ease-out;
+}
+.story strong {
+  font-size: 1.25em;
+  color: #ffda94;
+  font-weight: 500;
+}
+.story .chapter-title strong {
+  font-size: clamp(22px, 3.4vw, 72px);
+  letter-spacing: 0.108em;
+}
+.story p {
+  font:
+    italic clamp(18px, 1.82vw, 41px)/1.27 "Cormorant Garamond",
+    Georgia,
+    serif;
+  letter-spacing: 0.012em;
+  margin: 0.38em auto 0.32em;
+  color: white;
+  text-shadow:
+    0 1px 4px #000,
+    0 2px 12px #000;
+}
+.story .meter {
+  height: 1px;
+  background: #cfb084;
+  transform: scaleX(var(--roll));
+  transform-origin: left;
+  position: absolute;
+  bottom: -1px;
+  width: 100%;
+}
+@keyframes unveil {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#lethara:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#lethara {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(73vh, 86vw);
+  gap: 7%;
+  height: 76vh;
+  z-index: 24;
+  border: 1px solid #c39056;
+  outline: 1px solid #907653;
+  outline-offset: -7px;
+  background: radial-gradient(ellipse at top left, #153841fa, #090d17fa 74%);
+  box-shadow: 0 0 80px #020509cc;
+  padding: 2.4vh 5vh;
+  font-size: clamp(11px, 1.68vh, 23px);
+}
+#lethara svg {
+  height: 100%;
+  width: auto;
+  flex-shrink: 0;
+  stroke: none;
+}
+#lethara strong {
+  display: block;
+  color: #f8ce8c;
+  font-size: 1.63em;
+}
+#lethara p {
+  margin: 1.18em 0;
+  letter-spacing: 0.075em;
+  color: #bcb1a6;
+}
+#lethara .here {
+  color: #ffcf8d;
+}
+#lethara section {
+  color: #7bffea;
+  border-top: 1px solid #988268;
+  padding-top: 1.13em;
+}
+#lethara small {
+  display: block;
+  color: #dedee9;
+  font:
+    1em/1.4 Georgia,
+    serif;
+  margin-top: 0.8em;
+}
+@media (max-height: 800px) {
+  #chambers button {
+    padding: 0.52em 0.24em;
+  }
+  #chambers .levels {
+    gap: 2px;
+  }
+}

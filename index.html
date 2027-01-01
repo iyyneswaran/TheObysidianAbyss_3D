@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Obsidian Abyss</title>
+    <meta name="theme-color" content="#090b0e" />
+    <link rel="icon" href="/rune.svg" />
+    <link rel="preload" as="image" href="/eclipse.png" />
+  </head>
+  <body>
+    <main id="home">
+      <div id="embers"></div>
+      <section class="title">
+        <h1>
+          <small><i></i>The<i></i></small><span>Obsidian</span
+          ><span>Abyss</span>
+        </h1>
+        <div class="ornament"><i></i><img src="/rune.svg" alt="" /><i></i></div>
+        <nav>
+          <button class="primary" id="haven" data-icon="haven">
+            Wizard Sanctuary
+          </button>
+          <button id="begin" data-icon="swords">Begin Descent</button>
+          <button id="join" data-icon="party">Join Party</button>
+          <button id="settings" data-icon="settings">Settings</button>
+        </nav>
+      </section>
+      <footer>
+        <button class="plain" id="controls" data-icon="book">Controls</button>
+        <div>
+          <button
+            class="plain"
+            id="sound"
+            aria-label="Mute audio"
+            data-icon="sound"
+          ></button>
+          <button
+            class="plain"
+            id="full"
+            aria-label="Toggle fullscreen"
+            data-icon="full"
+          ></button>
+        </div>
+      </footer>
+    </main>
+    <section id="select" hidden>
+      <div class="pick">
+        <button id="back" class="plain" data-icon="back">Back</button>
+        <small id="mode"></small>
+        <h2>Choose your wizard</h2>
+        <div id="orders"></div>
+        <h3 id="className"></h3>
+        <p id="info"></p>
+        <label
+          >Wizard name<input
+            id="name"
+            autocomplete="off"
+            maxlength="16"
+            placeholder="Optional"
+        /></label>
+        <label id="joinCode"
+          >Party code<input
+            id="code"
+            autocomplete="off"
+            maxlength="6"
+            placeholder="Six characters"
+        /></label>
+        <div id="chambers">
+          <small>Starting chapter</small>
+          <div class="levels">
+            <button id="whole" aria-pressed="true">Full descent</button
+            ><button id="quick" aria-pressed="false">The Starvault</button
+            ><button id="depths" aria-pressed="false">Drowned Cathedral</button>
+            <button
+              id="living"
+              aria-pressed="false"
+              title="A different dungeon and curse each run"
+            >
+              Living Abyss
+            </button>
+            <button id="kingdom" aria-pressed="false">
+              ✦ &nbsp; The Forgotten Kingdom &nbsp; ✦
+            </button>
+          </div>
+        </div>
+        <button class="primary" id="enter"></button>
+        <p id="status" role="status"></p>
+      </div>
+      <div id="preview"></div>
+    </section>
+    <div id="world" hidden></div>
+    <div id="loading" hidden>
+      <img src="/rune.svg" alt="" />
+      <h2>The Ashen Citadel</h2>
+      <p>Entering the abyss…</p>
+    </div>
+    <dialog id="dialog"></dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
